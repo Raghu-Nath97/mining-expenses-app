@@ -1,0 +1,48 @@
+diff --git a/node_modules/@react-native-community/datetimepicker/index.web.js b/node_modules/@react-native-community/datetimepicker/index.web.js
+new file mode 100644
+index 0000000..96ea42a
+--- /dev/null
++++ b/node_modules/@react-native-community/datetimepicker/index.web.js
+@@ -0,0 +1,42 @@
++import React from "react";
++import { TextInput } from "react-native";
++
++function toYMD(d) {
++  try {
++    return new Date(d).toISOString().slice(0, 10);
++  } catch {
++    return "";
++  }
++}
++
++export default function DateTimePicker(props) {
++  const { value, onChange } = props;
++
++  return (
++    <TextInput
++      // react-native-web forwards unknown props to <input />
++      type="date"
++      value={toYMD(value)}
++      onChange={(e) => {
++        const v = e?.target?.value;
++        if (!v) return;
++
++        const [yy, mm, dd] = v.split("-").map((x) => Number(x));
++        const d = new Date(yy, mm - 1, dd);
++
++        if (onChange) {
++          // match native signature: (event, date)
++          onChange(e, d);
++        }
++      }}
++      style={{
++        borderWidth: 1,
++        borderColor: "#e5e7eb",
++        borderRadius: 16,
++        padding: 12,
++        fontSize: 16,
++        backgroundColor: "#fff",
++      }}
++    />
++  );
++}

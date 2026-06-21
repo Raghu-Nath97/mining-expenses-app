@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "mining-expense-app",
-    "slug": "mining-expense-app",
+    "name": "SVF-APP",
+    "slug": "svf-accounts-app",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -20,10 +20,24 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "edgeToEdgeEnabled": true
+      "edgeToEdgeEnabled": true,
+      "package": "com.raghunath0907.miningexpenseapp"
     },
     "web": {
+      "output": "single",
       "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "36e1e7c1-bbff-4ca0-a7d2-6c0c8c4212c1"
+      }
+    },
+    "owner": "reddy_090700",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/36e1e7c1-bbff-4ca0-a7d2-6c0c8c4212c1"
     }
   }
 }
